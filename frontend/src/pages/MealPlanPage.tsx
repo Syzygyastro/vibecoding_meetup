@@ -4,6 +4,8 @@ import { api } from '@/services/api';
 import { useApp, DAYS_OF_WEEK } from '@/context/AppContext';
 import { MealCalendar } from '@/components/meal-plan/MealCalendar';
 import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import type { Recipe } from '@/types';
 
 export function MealPlanPage() {
@@ -57,151 +59,160 @@ export function MealPlanPage() {
   if (loading) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
-        <Loader2 className="w-12 h-12 text-neon-cyan animate-spin" />
+        <Loader2 className="w-10 h-10 sm:w-12 sm:h-12 text-neon-cyan animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="space-y-8 px-4">
+    <div className="space-y-6 sm:space-y-8 px-4">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 py-8">
-        <div className="flex items-center gap-3">
-          <Calendar className="w-8 h-8 text-neon-cyan" />
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 py-6 sm:py-8">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <Calendar className="w-6 h-6 sm:w-8 sm:h-8 text-neon-cyan" />
           <div>
-            <h1 className="font-orbitron text-3xl font-bold text-white">
+            <h1 className="font-orbitron text-2xl sm:text-3xl font-bold text-white">
               MEAL <span className="text-neon-cyan">PLANNER</span>
             </h1>
-            <p className="text-cyber-light font-share-tech text-sm">
+            <p className="text-cyber-light font-share-tech text-xs sm:text-sm">
               Plan your weekly nutrition intake
             </p>
           </div>
         </div>
 
         {hasMeals && (
-          <button
+          <Button
             onClick={clearMealPlan}
-            className="flex items-center gap-2 px-4 py-2 border border-neon-magenta/50 rounded text-neon-magenta hover:bg-neon-magenta/10 transition-colors font-orbitron text-sm"
+            variant="outline"
+            size="sm"
+            className="w-fit border-neon-magenta/50 text-neon-magenta hover:bg-neon-magenta/10 hover:text-neon-magenta font-orbitron text-xs sm:text-sm"
           >
-            <Trash2 className="w-4 h-4" />
+            <Trash2 className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
             CLEAR ALL
-          </button>
+          </Button>
         )}
       </div>
 
       {/* Weekly Summary */}
-      <div className="cyber-card p-6 rounded-lg">
-        <h2 className="font-orbitron text-lg text-white mb-4 flex items-center gap-2">
-          <span className="w-2 h-2 bg-neon-cyan rounded-full animate-pulse" />
-          WEEKLY SUMMARY
-        </h2>
+      <Card className="bg-cyber-dark/50 border-cyber-grid">
+        <CardHeader className="pb-2 sm:pb-4">
+          <CardTitle className="font-orbitron text-base sm:text-lg text-white flex items-center gap-2">
+            <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-neon-cyan rounded-full animate-pulse" />
+            WEEKLY SUMMARY
+          </CardTitle>
+        </CardHeader>
 
-        {hasMeals ? (
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {/* Calories */}
-            <div className="bg-cyber-darker rounded-lg p-4 border border-cyber-grid">
-              <div className="flex items-center gap-2 mb-2">
-                <Flame className="w-5 h-5 text-neon-yellow" />
-                <span className="font-orbitron text-xs text-cyber-light">CALORIES</span>
-              </div>
-              <div className="font-orbitron text-2xl text-neon-yellow">
-                {weeklyNutrition.calories.toLocaleString()}
-              </div>
-              <div className="text-xs text-cyber-light font-share-tech">
-                ~{Math.round(weeklyNutrition.calories / 7)}/day
-              </div>
-            </div>
+        <CardContent>
+          {hasMeals ? (
+            <>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                {/* Calories */}
+                <div className="bg-cyber-darker rounded-lg p-3 sm:p-4 border border-cyber-grid">
+                  <div className="flex items-center gap-1.5 sm:gap-2 mb-1.5 sm:mb-2">
+                    <Flame className="w-4 h-4 sm:w-5 sm:h-5 text-neon-yellow" />
+                    <span className="font-orbitron text-[10px] sm:text-xs text-cyber-light">CALORIES</span>
+                  </div>
+                  <div className="font-orbitron text-xl sm:text-2xl text-neon-yellow">
+                    {weeklyNutrition.calories.toLocaleString()}
+                  </div>
+                  <div className="text-[10px] sm:text-xs text-cyber-light font-share-tech">
+                    ~{Math.round(weeklyNutrition.calories / 7)}/day
+                  </div>
+                </div>
 
-            {/* Protein */}
-            <div className="bg-cyber-darker rounded-lg p-4 border border-cyber-grid">
-              <div className="flex items-center gap-2 mb-2">
-                <Dumbbell className="w-5 h-5 text-neon-magenta" />
-                <span className="font-orbitron text-xs text-cyber-light">PROTEIN</span>
-              </div>
-              <div className="font-orbitron text-2xl text-neon-magenta">
-                {weeklyNutrition.protein}g
-              </div>
-              <div className="text-xs text-cyber-light font-share-tech">
-                ~{Math.round(weeklyNutrition.protein / 7)}g/day
-              </div>
-            </div>
+                {/* Protein */}
+                <div className="bg-cyber-darker rounded-lg p-3 sm:p-4 border border-cyber-grid">
+                  <div className="flex items-center gap-1.5 sm:gap-2 mb-1.5 sm:mb-2">
+                    <Dumbbell className="w-4 h-4 sm:w-5 sm:h-5 text-neon-magenta" />
+                    <span className="font-orbitron text-[10px] sm:text-xs text-cyber-light">PROTEIN</span>
+                  </div>
+                  <div className="font-orbitron text-xl sm:text-2xl text-neon-magenta">
+                    {weeklyNutrition.protein}g
+                  </div>
+                  <div className="text-[10px] sm:text-xs text-cyber-light font-share-tech">
+                    ~{Math.round(weeklyNutrition.protein / 7)}g/day
+                  </div>
+                </div>
 
-            {/* Carbs */}
-            <div className="bg-cyber-darker rounded-lg p-4 border border-cyber-grid">
-              <div className="flex items-center gap-2 mb-2">
-                <Wheat className="w-5 h-5 text-neon-cyan" />
-                <span className="font-orbitron text-xs text-cyber-light">CARBS</span>
-              </div>
-              <div className="font-orbitron text-2xl text-neon-cyan">
-                {weeklyNutrition.carbs}g
-              </div>
-              <div className="text-xs text-cyber-light font-share-tech">
-                ~{Math.round(weeklyNutrition.carbs / 7)}g/day
-              </div>
-            </div>
+                {/* Carbs */}
+                <div className="bg-cyber-darker rounded-lg p-3 sm:p-4 border border-cyber-grid">
+                  <div className="flex items-center gap-1.5 sm:gap-2 mb-1.5 sm:mb-2">
+                    <Wheat className="w-4 h-4 sm:w-5 sm:h-5 text-neon-cyan" />
+                    <span className="font-orbitron text-[10px] sm:text-xs text-cyber-light">CARBS</span>
+                  </div>
+                  <div className="font-orbitron text-xl sm:text-2xl text-neon-cyan">
+                    {weeklyNutrition.carbs}g
+                  </div>
+                  <div className="text-[10px] sm:text-xs text-cyber-light font-share-tech">
+                    ~{Math.round(weeklyNutrition.carbs / 7)}g/day
+                  </div>
+                </div>
 
-            {/* Fat */}
-            <div className="bg-cyber-darker rounded-lg p-4 border border-cyber-grid">
-              <div className="flex items-center gap-2 mb-2">
-                <Droplet className="w-5 h-5 text-neon-purple" />
-                <span className="font-orbitron text-xs text-cyber-light">FAT</span>
+                {/* Fat */}
+                <div className="bg-cyber-darker rounded-lg p-3 sm:p-4 border border-cyber-grid">
+                  <div className="flex items-center gap-1.5 sm:gap-2 mb-1.5 sm:mb-2">
+                    <Droplet className="w-4 h-4 sm:w-5 sm:h-5 text-neon-purple" />
+                    <span className="font-orbitron text-[10px] sm:text-xs text-cyber-light">FAT</span>
+                  </div>
+                  <div className="font-orbitron text-xl sm:text-2xl text-neon-purple">
+                    {weeklyNutrition.fat}g
+                  </div>
+                  <div className="text-[10px] sm:text-xs text-cyber-light font-share-tech">
+                    ~{Math.round(weeklyNutrition.fat / 7)}g/day
+                  </div>
+                </div>
               </div>
-              <div className="font-orbitron text-2xl text-neon-purple">
-                {weeklyNutrition.fat}g
-              </div>
-              <div className="text-xs text-cyber-light font-share-tech">
-                ~{Math.round(weeklyNutrition.fat / 7)}g/day
-              </div>
-            </div>
-          </div>
-        ) : (
-          <div className="text-center py-8 text-cyber-light font-share-tech">
-            <p>Add meals to see your weekly nutrition summary</p>
-          </div>
-        )}
 
-        {hasMeals && (
-          <div className="mt-4 pt-4 border-t border-cyber-grid">
-            <div className="flex items-center justify-between text-sm">
-              <span className="text-cyber-light font-share-tech">
-                Total meals planned:
-              </span>
-              <span className={cn(
-                "font-orbitron",
-                weeklyNutrition.mealCount >= 14 ? "text-neon-green" : "text-neon-cyan"
-              )}>
-                {weeklyNutrition.mealCount} meals
-              </span>
+              <div className="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-cyber-grid">
+                <div className="flex items-center justify-between text-xs sm:text-sm">
+                  <span className="text-cyber-light font-share-tech">
+                    Total meals planned:
+                  </span>
+                  <span className={cn(
+                    "font-orbitron",
+                    weeklyNutrition.mealCount >= 14 ? "text-neon-green" : "text-neon-cyan"
+                  )}>
+                    {weeklyNutrition.mealCount} meals
+                  </span>
+                </div>
+              </div>
+            </>
+          ) : (
+            <div className="text-center py-6 sm:py-8 text-cyber-light font-share-tech text-sm">
+              <p>Add meals to see your weekly nutrition summary</p>
             </div>
-          </div>
-        )}
-      </div>
+          )}
+        </CardContent>
+      </Card>
 
       {/* Calendar */}
       <div>
-        <h2 className="font-orbitron text-lg text-white mb-4">WEEKLY SCHEDULE</h2>
+        <h2 className="font-orbitron text-base sm:text-lg text-white mb-3 sm:mb-4">WEEKLY SCHEDULE</h2>
         <MealCalendar recipes={recipes} />
       </div>
 
       {/* Tips */}
-      <div className="cyber-card p-6 rounded-lg border-neon-cyan/20">
-        <h3 className="font-orbitron text-sm text-neon-cyan mb-3">SYSTEM TIPS</h3>
-        <ul className="space-y-2 text-sm text-cyber-light font-share-tech">
-          <li className="flex items-start gap-2">
-            <span className="text-neon-cyan">→</span>
-            Click on a recipe card and use the calendar icon to add it to your meal plan
-          </li>
-          <li className="flex items-start gap-2">
-            <span className="text-neon-cyan">→</span>
-            Hover over a meal and click X to remove it from the plan
-          </li>
-          <li className="flex items-start gap-2">
-            <span className="text-neon-cyan">→</span>
-            Your meal plan is saved locally and will persist between sessions
-          </li>
-        </ul>
-      </div>
+      <Card className="bg-cyber-dark/50 border-neon-cyan/20">
+        <CardHeader className="pb-2">
+          <CardTitle className="font-orbitron text-xs sm:text-sm text-neon-cyan">SYSTEM TIPS</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ul className="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-cyber-light font-share-tech">
+            <li className="flex items-start gap-2">
+              <span className="text-neon-cyan shrink-0">→</span>
+              <span>Click on a recipe card and use the calendar icon to add it to your meal plan</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="text-neon-cyan shrink-0">→</span>
+              <span>Hover over a meal and click X to remove it from the plan</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="text-neon-cyan shrink-0">→</span>
+              <span>Your meal plan is saved locally and will persist between sessions</span>
+            </li>
+          </ul>
+        </CardContent>
+      </Card>
     </div>
   );
 }
-

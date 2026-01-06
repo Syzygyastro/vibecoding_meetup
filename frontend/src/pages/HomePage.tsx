@@ -4,14 +4,34 @@ import { api } from '@/services/api';
 import { RecipeCard } from '@/components/recipes/RecipeCard';
 import { SearchBar } from '@/components/search/SearchBar';
 import { CategoryFilter } from '@/components/search/CategoryFilter';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
 import type { Recipe, Category, CategoryInfo } from '@/types';
+
+function RecipeCardSkeleton() {
+  return (
+    <Card className="overflow-hidden bg-cyber-dark/50 border-cyber-grid">
+      <Skeleton className="aspect-[4/3] sm:aspect-video bg-cyber-grid" />
+      <CardContent className="p-3 sm:p-4 space-y-2">
+        <Skeleton className="h-5 w-3/4 bg-cyber-grid" />
+        <Skeleton className="h-4 w-full bg-cyber-grid" />
+        <Skeleton className="h-4 w-2/3 bg-cyber-grid" />
+        <div className="flex gap-2 pt-2">
+          <Skeleton className="h-5 w-16 rounded-full bg-cyber-grid" />
+          <Skeleton className="h-5 w-16 rounded-full bg-cyber-grid" />
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
 
 export function HomePage() {
   const [recipes, setRecipes] = useState<Recipe[]>([]);
   const [categories, setCategories] = useState<CategoryInfo[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  
+
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategories, setSelectedCategories] = useState<Category[]>([]);
 
@@ -61,115 +81,121 @@ export function HomePage() {
     return result;
   }, [recipes, searchQuery, selectedCategories]);
 
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="flex flex-col items-center gap-4">
-          <Loader2 className="w-12 h-12 text-neon-cyan animate-spin" />
-          <p className="font-orbitron text-neon-cyan animate-pulse">LOADING RECIPES...</p>
-        </div>
-      </div>
-    );
-  }
-
   if (error) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="cyber-card p-8 max-w-md text-center">
-          <div className="text-neon-magenta font-orbitron text-xl mb-4">SYSTEM ERROR</div>
-          <p className="text-cyber-light mb-4">{error}</p>
-          <button
-            onClick={() => window.location.reload()}
-            className="cyber-btn"
-          >
-            RETRY CONNECTION
-          </button>
-        </div>
+      <div className="min-h-[60vh] flex items-center justify-center px-4">
+        <Card className="p-6 sm:p-8 max-w-md text-center bg-cyber-dark border-neon-magenta/50">
+          <CardContent className="p-0">
+            <div className="text-neon-magenta font-orbitron text-lg sm:text-xl mb-4">SYSTEM ERROR</div>
+            <p className="text-cyber-light mb-4 text-sm sm:text-base">{error}</p>
+            <Button
+              onClick={() => window.location.reload()}
+              className="cyber-btn"
+            >
+              RETRY CONNECTION
+            </Button>
+          </CardContent>
+        </Card>
       </div>
     );
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 sm:space-y-8">
       {/* Hero Section */}
-      <div className="relative py-12 px-4 text-center overflow-hidden">
+      <div className="relative py-8 sm:py-12 px-4 text-center overflow-hidden">
         {/* Background grid effect */}
         <div className="absolute inset-0 cyber-grid-bg opacity-50" />
-        
+
         <div className="relative z-10">
-          <div className="flex items-center justify-center gap-2 mb-4">
-            <Zap className="w-6 h-6 text-neon-yellow" />
-            <span className="font-orbitron text-sm tracking-[0.3em] text-neon-cyan uppercase">
+          <div className="flex items-center justify-center gap-2 mb-3 sm:mb-4">
+            <Zap className="w-4 h-4 sm:w-6 sm:h-6 text-neon-yellow" />
+            <span className="font-orbitron text-[10px] sm:text-sm tracking-[0.2em] sm:tracking-[0.3em] text-neon-cyan uppercase">
               System Online
             </span>
-            <Zap className="w-6 h-6 text-neon-yellow" />
+            <Zap className="w-4 h-4 sm:w-6 sm:h-6 text-neon-yellow" />
           </div>
-          
-          <h1 className="font-orbitron text-4xl md:text-5xl font-bold mb-4">
+
+          <h1 className="font-orbitron text-2xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4">
             <span className="text-white">HEALTHY</span>{' '}
             <span className="neon-text-cyan">RECIPES</span>
           </h1>
-          
-          <p className="text-cyber-light max-w-2xl mx-auto font-share-tech">
-            Fuel your body with optimized nutrition. Browse our collection of 
+
+          <p className="text-cyber-light max-w-2xl mx-auto font-share-tech text-sm sm:text-base px-4">
+            Fuel your body with optimized nutrition. Browse our collection of
             health-focused recipes designed for peak performance.
           </p>
         </div>
       </div>
 
       {/* Search and Filters */}
-      <div className="space-y-6 px-4">
+      <div className="space-y-4 sm:space-y-6 px-4">
         <div className="max-w-2xl mx-auto">
           <SearchBar
             value={searchQuery}
             onChange={setSearchQuery}
-            placeholder="Search by name, ingredient, or description..."
+            placeholder="Search by name, ingredient..."
           />
         </div>
 
-        <CategoryFilter
-          categories={categories}
-          selected={selectedCategories}
-          onChange={setSelectedCategories}
-        />
-      </div>
-
-      {/* Results Count */}
-      <div className="px-4 flex items-center justify-between">
-        <div className="font-share-tech text-sm text-cyber-light">
-          <span className="text-neon-cyan font-orbitron">{filteredRecipes.length}</span>
-          {' '}recipes found
-        </div>
-        
-        {(searchQuery || selectedCategories.length > 0) && (
-          <button
-            onClick={() => {
-              setSearchQuery('');
-              setSelectedCategories([]);
-            }}
-            className="text-xs text-neon-magenta hover:text-neon-magenta/70 font-share-tech transition-colors"
-          >
-            Reset filters
-          </button>
+        {!loading && (
+          <CategoryFilter
+            categories={categories}
+            selected={selectedCategories}
+            onChange={setSelectedCategories}
+          />
         )}
       </div>
 
+      {/* Results Count */}
+      {!loading && (
+        <div className="px-4 flex flex-wrap items-center justify-between gap-2">
+          <div className="font-share-tech text-xs sm:text-sm text-cyber-light">
+            <span className="text-neon-cyan font-orbitron">{filteredRecipes.length}</span>
+            {' '}recipes found
+          </div>
+
+          {(searchQuery || selectedCategories.length > 0) && (
+            <Button
+              onClick={() => {
+                setSearchQuery('');
+                setSelectedCategories([]);
+              }}
+              variant="ghost"
+              size="sm"
+              className="h-7 text-xs text-neon-magenta hover:text-neon-magenta/70 hover:bg-neon-magenta/10"
+            >
+              Reset filters
+            </Button>
+          )}
+        </div>
+      )}
+
       {/* Recipe Grid */}
-      {filteredRecipes.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 px-4">
+      {loading ? (
+        <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 px-4">
+          {[...Array(8)].map((_, i) => (
+            <RecipeCardSkeleton key={i} />
+          ))}
+        </div>
+      ) : filteredRecipes.length > 0 ? (
+        <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 px-4">
           {filteredRecipes.map((recipe) => (
             <RecipeCard key={recipe.id} recipe={recipe} />
           ))}
         </div>
       ) : (
-        <div className="text-center py-16">
-          <div className="font-orbitron text-xl text-cyber-light mb-2">NO MATCHES FOUND</div>
-          <p className="text-cyber-light/60 font-share-tech">
-            Try adjusting your search or filter criteria
-          </p>
+        <div className="text-center py-12 sm:py-16 px-4">
+          <Card className="inline-block p-6 sm:p-8 bg-cyber-dark border-cyber-grid">
+            <CardContent className="p-0">
+              <div className="font-orbitron text-lg sm:text-xl text-cyber-light mb-2">NO MATCHES FOUND</div>
+              <p className="text-cyber-light/60 font-share-tech text-sm">
+                Try adjusting your search or filter criteria
+              </p>
+            </CardContent>
+          </Card>
         </div>
       )}
     </div>
   );
 }
-

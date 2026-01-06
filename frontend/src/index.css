@@ -1,4 +1,10 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Share+Tech+Mono&display=swap');
+
+@custom-variant dark (&:is(.dark *));
 
 @theme {
   /* Cyberpunk Color Palette */
@@ -13,19 +19,66 @@
   --color-neon-green: #00ff9d;
   --color-cyber-gray: #2a2a3e;
   --color-cyber-light: #8888aa;
-  
+
   /* Fonts */
   --font-orbitron: 'Orbitron', sans-serif;
   --font-share-tech: 'Share Tech Mono', monospace;
-  
+
   /* Glow Effects */
   --shadow-neon-cyan: 0 0 5px #00f0ff, 0 0 20px #00f0ff, 0 0 40px #00f0ff;
   --shadow-neon-magenta: 0 0 5px #ff00aa, 0 0 20px #ff00aa, 0 0 40px #ff00aa;
   --shadow-neon-purple: 0 0 5px #9d00ff, 0 0 20px #9d00ff, 0 0 40px #9d00ff;
+
+  /* shadcn radius */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  
+  /* shadcn color mappings */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
 }
 
-/* Google Fonts Import */
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Share+Tech+Mono&display=swap');
+/* Cyberpunk Theme Variables (always dark) */
+:root {
+  --radius: 0.5rem;
+  --background: #0a0a0f;
+  --foreground: #e0e0e0;
+  --card: #12121a;
+  --card-foreground: #e0e0e0;
+  --popover: #0d0d14;
+  --popover-foreground: #e0e0e0;
+  --primary: #00f0ff;
+  --primary-foreground: #0a0a0f;
+  --secondary: #1a1a2e;
+  --secondary-foreground: #e0e0e0;
+  --muted: #1a1a2e;
+  --muted-foreground: #8888aa;
+  --accent: #ff00aa;
+  --accent-foreground: #0a0a0f;
+  --destructive: #ff0055;
+  --border: #1a1a2e;
+  --input: #1a1a2e;
+  --ring: #00f0ff;
+}
 
 /* Base Styles */
 * {
@@ -44,6 +97,12 @@ body {
   color: #e0e0e0;
   min-height: 100vh;
   overflow-x: hidden;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
 }
 
 /* Grid Background Pattern */
@@ -222,26 +281,6 @@ body {
 .cyber-card:hover::before,
 .cyber-card:hover::after {
   opacity: 1;
-}
-
-/* Cyber Input */
-.cyber-input {
-  background: var(--color-cyber-darker);
-  border: 1px solid var(--color-cyber-grid);
-  color: #e0e0e0;
-  padding: 0.75rem 1rem;
-  font-family: var(--font-share-tech);
-  transition: all 0.3s ease;
-}
-
-.cyber-input:focus {
-  outline: none;
-  border-color: var(--color-neon-cyan);
-  box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
-}
-
-.cyber-input::placeholder {
-  color: var(--color-cyber-light);
 }
 
 /* Pulse Animation */
